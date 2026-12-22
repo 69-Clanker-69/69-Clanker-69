@@ -59,7 +59,8 @@
 ### 🐍 Contribution Snake
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/69-Clanker-69/69-Clanker-69/output/github-snake.svg" alt="snake eating contributions"/>
+  <img src="https://raw.githubusercontent.com/69-Clanker-69/69-Clanker-69/output/github-contribution-grid-snake.svg" alt="snake eating contributions (light)"/>
+  <img src="https://raw.githubusercontent.com/69-Clanker-69/69-Clanker-69/output/github-contribution-grid-snake-dark.svg" alt="snake eating contributions (dark)"/>
 </p>
 
 ---
