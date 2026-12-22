@@ -1,0 +1,48 @@
+name: github-snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate contribution snake SVG
+        uses: Platane/snk@v3
+        with:
+          github_user_name: 69-Clanker-69
+          outputs: |
+            dist/github-snake.svg?palette=github-dark
+
+      - name: Push snake to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ensure README references the snake on main too
+        run: |
+          git clone https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git repo --branch main --depth 1
+          cd repo
+          if [ ! -f github-snake.svg ]; then
+            curl -sL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/output/github-snake.svg" -o github-snake.svg || true
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Fallback mirror of the SVG to main so the README image resolves immediately.
+      - name: Mirror snake onto main branch
+        run: |
+          git config user.name "clanker-bot" && git config user.email "bot@users.noreply.github.com"
+          git clone https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git m --branch main --depth 1 && cd m
+          curl -sL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/output/github-snake.svg" -o github-snake.svg || true
+          git add github-snake.svg && git commit -m "chore: mirror contribution snake to main" && git push origin main || echo "nothing to push"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
